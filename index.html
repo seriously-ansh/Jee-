@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><meta name="description" content="10-day JEE Chemistry, Physics and Maths study tracker">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>JEE 10-Day Study Tracker</title>
+<style>
+:root{--bg:#0b1220;--panel:#131e30;--panel2:#1b2940;--text:#edf3ff;--muted:#9fb0c8;--green:#35c98a;--line:#2b3a52}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px 18px 18px;background:linear-gradient(135deg,#152944,#10251f)}h1{font-size:23px;margin:0 0 5px}header p{margin:0;color:#c4d4e9}
+main{max-width:760px;margin:auto;padding:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:12px 0 8px;color:#cfe0f8}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.stat{background:var(--panel2);padding:12px;border-radius:12px}.stat b{display:block;font-size:22px;color:var(--green)}
+.progress{height:9px;background:#26364d;border-radius:20px;overflow:hidden;margin:10px 0}.bar{height:100%;width:0;background:var(--green);transition:.2s}
+.small{color:var(--muted);font-size:13px}.daygrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.day{border:1px solid var(--line);border-radius:10px;padding:10px 3px;background:var(--panel2);color:var(--text);font-weight:650}
+.day.done{background:#15563f;border-color:#248b64}.item{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--green);flex-shrink:0;margin:1px 0 0}.item label{line-height:1.35;flex:1}
+.item input:checked+label{text-decoration:line-through;color:var(--muted)}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+button{border:0;border-radius:10px;padding:10px 13px;background:var(--green);color:#062316;font-weight:700}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:9px 5px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{white-space:nowrap;color:#c5d6ee}
+footer{padding:8px 18px 28px;text-align:center;color:var(--muted);font-size:12px}
+</style></head>
+<body>
+<header><h1>JEE 10-Day Study Tracker</h1><p>Chemistry priority • Physics + Maths daily</p></header>
+<main>
+<section class="card"><h2>10-Day Mission</h2><div class="grid">
+<div class="stat"><b>3h 15m</b>Chemistry / day</div><div class="stat"><b>45m</b>Physics / day</div>
+<div class="stat"><b>45m</b>Maths / day</div><div class="stat"><b>15m</b>Quick recall / day</div></div>
+<div class="row" style="margin-top:14px"><strong>Days completed</strong><strong id="dayCount">0 / 10</strong></div><div class="progress"><div class="bar" id="dayBar"></div></div>
+<div class="daygrid" id="days"></div><p class="small">Tap a day to select it. Tap the selected day again to mark it complete.</p></section>
+<section class="card"><div class="row"><h2 style="margin:0">Selected day plan</h2><span class="small" id="dayLabel">Day 1</span></div>
+<h3 id="chemTitle"></h3><p class="small" id="chemTopics"></p><h3>Physics</h3><p id="phyPlan"></p><h3>Maths</h3><p id="mathPlan"></p></section>
+<section class="card"><h2>Daily timetable</h2><table>
+<tr><td>8 AM – 1 PM</td><td>Allen coaching</td></tr><tr><td>1 PM – 5 PM</td><td>Lunch, rest and sleep</td></tr>
+<tr><td>5 PM – 6 PM</td><td>Get ready + travel</td></tr><tr><td>6 PM – 8 PM</td><td>Chemistry in library (2 hours)</td></tr>
+<tr><td>8 PM – 9:30 PM</td><td>Break, travel and reach home</td></tr><tr><td>9:30 PM – 10:15 PM</td><td>Dinner + rest</td></tr>
+<tr><td>10:15 PM – 11:30 PM</td><td>Chemistry</td></tr><tr><td>11:30 PM – 12:15 AM</td><td>Physics</td></tr>
+<tr><td>12:15 AM – 1 AM</td><td>Maths</td></tr><tr><td>1 AM – 1:15 AM</td><td>Chemistry quick recall</td></tr></table>
+<p class="small">Chemistry: 90 min CC notes/concepts + 75 min questions + 30 min recall/revision. Fit Allen homework into the relevant subject block.</p></section>
+<section class="card"><div class="row"><h2 style="margin:0">Daily to-do checklist</h2><button class="secondary" id="reset">Reset this day</button></div>
+<div class="row" style="margin-top:12px"><span class="small">Today's progress</span><strong id="taskCount">0 / 15</strong></div><div class="progress"><div class="bar" id="taskBar"></div></div><div id="tasks"></div></section>
+<section class="card"><h2>Sunday plan</h2><table>
+<tr><td>11 AM – 1 PM</td><td>Chemistry deep revision + questions</td></tr><tr><td>5 PM – 5:45 PM</td><td>Physics: KTG / Thermodynamics</td></tr>
+<tr><td>6 PM – 6:45 PM</td><td>Maths: Conic Sections</td></tr><tr><td>10 PM – 11 PM</td><td>Chemistry chapter test</td></tr>
+<tr><td>11 PM – 11:30 PM</td><td>Test analysis</td></tr></table></section>
+<section class="card"><h2>Study rules</h2><ul class="small" style="line-height:1.7;padding-left:20px">
+<li>Use CC notes to understand concepts; there are no recorded lectures to complete.</li><li>Attempt solved examples yourself before reading the solution.</li>
+<li>Mark wrong questions and write the reason for the mistake.</li><li>Don't rush question counts at the cost of understanding.</li><li>Maintain adequate sleep alongside coaching.</li></ul></section>
+</main><footer>Progress saves automatically on this device/browser. Works offline after first visit.</footer>
+<script>
+const plans=[
+["IUPAC + Structural Isomerism","Nomenclature rules, common names, chain/position/functional and other structural isomerism types.","KTG formulas + concepts","Conic Sections introduction + basics"],
+["Electronic Displacement Effects","Inductive, resonance, hyperconjugation, electromeric effects and applications.","KTG basic questions","Parabola concepts"],
+["Aromaticity + Reaction Intermediates","Huckel rule, aromaticity, carbocation, carbanion, free radicals and stability.","KTG JEE Main questions","Parabola practice"],
+["Acid-Base Chemistry","Acidic/basic strength, factors affecting strength and feasibility of acid-base reactions.","Thermodynamics concepts","Ellipse concepts"],
+["Nucleophiles + Electrophiles + GOC","Nucleophiles, electrophiles, applications of electronic effects and stability revision.","First Law + applications","Ellipse practice"],
+["Geometrical + Conformational Isomerism","Cis-trans, E/Z, Newman and Sawhorse projections, staggered/eclipsed forms.","Thermodynamics questions","Hyperbola concepts"],
+["Optical Isomerism","Chirality, chiral centres, enantiomers, diastereomers, optical activity and R/S.","KTG revision","Hyperbola practice"],
+["Purification + Qualitative Analysis","Crystallisation, sublimation, distillation, chromatography, extraction and element detection.","Thermodynamics revision","Mixed Conic Sections"],
+["Quantitative Analysis + GOC Revision","Quantitative analysis, calculations, electronic effects, intermediates and isomerism.","Mixed questions","JEE Main PYQs"],
+["Full Chemistry Revision + Test","Complete notes revision, exceptions, mixed JEE Main questions, test and error analysis.","Formula revision + mini test","Formula revision + mini test"]
+];
+const groups=[
+["CHEMISTRY",["Today's CC notes portion studied","Concepts recalled without looking at notes","Solved examples attempted independently","CC questions / DPP practiced","Wrong questions marked","30-minute revision completed"]],
+["PHYSICS",["KTG / Thermodynamics formulas revised","Concepts revised","Question practice completed"]],
+["MATHS",["Conic Sections formulas revised","Concepts revised","Question practice completed"]],
+["PERSONAL",["Allen homework completed / planned","Next day's targets decided","Adequate sleep planned"]]
+];
+let selected=+(localStorage.getItem("jeeSelectedDay")||0),completed=JSON.parse(localStorage.getItem("jeeCompletedDays")||"[]"),state=JSON.parse(localStorage.getItem("jeeDailyChecks")||"{}");
+const $=id=>document.getElementById(id);function save(){localStorage.setItem("jeeSelectedDay",selected);localStorage.setItem("jeeCompletedDays",JSON.stringify(completed));localStorage.setItem("jeeDailyChecks",JSON.stringify(state))}
+function renderDays(){$("days").innerHTML="";for(let i=0;i<10;i++){let b=document.createElement("button");b.className="day"+(completed.includes(i)?" done":"");b.textContent=(completed.includes(i)?"✓ ":"")+"Day "+(i+1);b.onclick=()=>{if(selected===i)completed=completed.includes(i)?completed.filter(x=>x!==i):[...completed,i];else selected=i;save();render()};$("days").appendChild(b)}$("dayCount").textContent=completed.length+" / 10";$("dayBar").style.width=completed.length*10+"%"}
+function renderTasks(){let key="d"+selected;if(!state[key])state[key]={};$("tasks").innerHTML="";let total=0,done=0;groups.forEach(g=>{let h=document.createElement("h3");h.textContent=g[0];$("tasks").appendChild(h);g[1].forEach((t,i)=>{total++;let id=g[0]+i,w=document.createElement("div");w.className="item";let c=document.createElement("input");c.type="checkbox";c.checked=!!state[key][id];if(c.checked)done++;let l=document.createElement("label");l.textContent=t;c.onchange=()=>{state[key][id]=c.checked;save();renderTasks()};w.append(c,l);$("tasks").appendChild(w)})});$("taskCount").textContent=done+" / "+total;$("taskBar").style.width=done/total*100+"%";save()}
+function render(){renderDays();let p=plans[selected];$("dayLabel").textContent="Day "+(selected+1);$("chemTitle").textContent=p[0];$("chemTopics").textContent=p[1];$("phyPlan").textContent=p[2];$("mathPlan").textContent=p[3];renderTasks()}
+$("reset").onclick=()=>{state["d"+selected]={};save();renderTasks()};render();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script></body></html>
